@@ -5,11 +5,10 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: maintain
-- 最後更新: 2026-11-27 21:45 / 當時階段: maintain
+- 最後更新: 2026-11-30 15:37 / 當時階段: maintain
 - 交接基準 commit: （初始提交：整併 5 倉清零舊版控，首次接手請以 git log -1 覆蓋）
 - 進行中任務: 完成 5 工具整併為 AndyToolBox（1B/2B/3A/4A/5A）並推送至公開遠端倉，待 new session 審閱或 user 簽結；已同步母倉 macOS Bash 3.2 相容版 `scripts/hooks/pre-commit`。
 - 阻塞點: 初始整併提交（5 工具搬遷、根/子三檔架構、3 支 monorepo CI workflow、VoltMatch 排除 AppDir）待審。；2026-11-24 16:06 初始整併待審下壓（commit `e97566f`）
-  - 2026-11-27 14:50 需要審閱（基準 `e97566f..HEAD`）：核對 `scripts/hooks/pre-commit` 與記憶清理未傷任何專案待審（commit `7a56b9c`）。
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 已定案)
 
 ### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
@@ -34,6 +33,13 @@
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
 
 <!-- 規則見 AGENTS.md §0/§2；標題：### YYYY-MM-DD HH:MM [階段] <工具>；欄：完成了什麼/驗證方式/下一個 agent 該做什麼/地雷警告 -->
+
+### 2026-11-30 15:37 [maintain] Claude Code (Opus 5.5)
+
+- 完成了什麼: user 選 `2A` 簽結 A 類（純 Online 升版、`pre-commit` 同步、升版日誌清理），記**使用者已審閱結案**，自〈阻塞點〉移除對應 1 項；B／C 類未簽結，守原交接基準（僅改本檔免審）。
+- 驗證方式: 全倉 35 份 `AGENTS.md` 與 8 份 `pre-commit` 和母倉 `cmp` 一致；未跑 test（未動 code）。
+- 下一個 agent 該做什麼: 由 new session 審閱〈阻塞點〉所列待審項。
+- 地雷警告: 無。
 
 ### 2026-11-27 21:45 [maintain] Antigravity (Gemini 4 Hydrogen)
 
