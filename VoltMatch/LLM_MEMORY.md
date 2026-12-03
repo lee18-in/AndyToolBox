@@ -7,11 +7,11 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: build
-- 最後更新: 2026-11-30 15:37 / 當時階段: build
-- 交接基準 commit: （初始提交：整併入 AndyToolBox 清零舊版控，首次接手請以 git log -1 覆蓋）
+- 最後更新: 2026-12-03 14:44 / 當時階段: build
+- 交接基準 commit: 4c0fb7b [maintain] 升級 AI agent 工作流憲法至 Online v20
 - 遠端狀態: 已整併入 `AndyToolBox/VoltMatch/` 隨新倉首推 `origin/main`（不記雜湊，見 AGENTS.md §2）
 - 進行中任務: 不同作業系統的uiux相容 畫面顯示 字形排版調整 for 不同作業系統(已完成 Circuit 電路圖區塊)
-- 阻塞點: 舊版控已清零（原 15:28 v15 已於母倉 15:54 簽結；07-26/07-29/09-12 歷史檢核點存 `ARCHIVE.md`；本次整併入 `AndyToolBox`、移轉 CI 至 `../.github/workflows/voltmatch-package.yml` 與 `voltmatch-v*`、依 4A 移除 `AppDir/` 並補 `.gitignore` 待審）。；2026-11-24 16:07 初始整併待審下壓（commit `e97566f`）
+- 阻塞點: 無（舊版控已清零；整併已於 2026-12-03 14:44 審結）
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
 
 ### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
@@ -32,6 +32,13 @@
 - [ ]
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
+
+### 2026-12-03 14:44 [build] Claude Code
+
+- 完成了什麼: 倉根 new session 審初始整併 `e97566f` **通過**（含本 dir 搬遷、`COMPONENT_MAP.md` 與 CI 移轉；詳倉根同時筆），移出〈阻塞點〉，覆寫基準 `4c0fb7b`。
+- 驗證方式: 同倉根（`py_compile`、workflow YAML 解析、引用檔存在）。
+- 下一個 agent 該做什麼: 無。
+- 地雷警告: 無。
 
 ### 2026-11-30 15:37 [build] Claude Code (Opus 5.5)
 

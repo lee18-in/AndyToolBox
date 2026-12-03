@@ -5,10 +5,10 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: maintain
-- 最後更新: 2026-11-30 15:37 / 當時階段: maintain
-- 交接基準 commit: （初始提交：整併 5 倉清零舊版控，首次接手請以 git log -1 覆蓋）
-- 進行中任務: 完成 5 工具整併為 AndyToolBox（1B/2B/3A/4A/5A）並推送至公開遠端倉，待 new session 審閱或 user 簽結；已同步母倉 macOS Bash 3.2 相容版 `scripts/hooks/pre-commit`。
-- 阻塞點: 初始整併提交（5 工具搬遷、根/子三檔架構、3 支 monorepo CI workflow、VoltMatch 排除 AppDir）待審。；2026-11-24 16:06 初始整併待審下壓（commit `e97566f`）
+- 最後更新: 2026-12-03 14:44 / 當時階段: maintain
+- 交接基準 commit: 4c0fb7b [maintain] 升級 AI agent 工作流憲法至 Online v20
+- 進行中任務: 5 工具整併為 AndyToolBox 已審結（2026-12-03 14:44 new session 通過）。
+- 阻塞點: 無
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 已定案)
 
 ### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
@@ -33,6 +33,13 @@
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
 
 <!-- 規則見 AGENTS.md §0/§2；標題：### YYYY-MM-DD HH:MM [階段] <工具>；欄：完成了什麼/驗證方式/下一個 agent 該做什麼/地雷警告 -->
+
+### 2026-12-03 14:44 [maintain] Claude Code
+
+- 完成了什麼: new session 審〈阻塞點〉初始整併 `e97566f`**通過**（含 5 子 dir 同筆）：3 支 workflow 於根 `.github/workflows/`，前綴 tag 不撞，`working-directory`/`hashFiles`/`path`/`files` 皆指實存檔；`.gitignore` 未擋 `VoltMatch.spec`；根＋5 子 dir 三檔齊全，子 dir `COMPONENT_MAP.md` 指令與 `requirements.txt`、import 一致。移出〈阻塞點〉，覆寫基準 `4c0fb7b`。
+- 驗證方式: 全 `.py` `py_compile` 過；3 支 workflow `yaml.safe_load` 過；`git ls-files -ci` 空。未實跑 CI。
+- 下一個 agent 該做什麼: 無。
+- 地雷警告: 本 session 設 `core.hooksPath=scripts/hooks`（原空）並 `chmod +x`。
 
 ### 2026-11-30 15:37 [maintain] Claude Code (Opus 5.5)
 
