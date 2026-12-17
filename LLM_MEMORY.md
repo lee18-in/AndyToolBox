@@ -5,8 +5,8 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: maintain
-- 最後更新: 2026-12-03 14:44 / 當時階段: maintain
-- 交接基準 commit: 4c0fb7b [maintain] 升級 AI agent 工作流憲法至 Online v20
+- 最後更新: 2026-12-17 11:04 / 當時階段: maintain
+- 交接基準 commit: 62e1d9a [build] 同步 Online v21 快速修憲授權條文
 - 進行中任務: 5 工具整併為 AndyToolBox 已審結（2026-12-03 14:44 new session 通過）。
 - 阻塞點: 無
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 已定案)
@@ -33,6 +33,13 @@
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
 
 <!-- 規則見 AGENTS.md §0/§2；標題：### YYYY-MM-DD HH:MM [階段] <工具>；欄：完成了什麼/驗證方式/下一個 agent 該做什麼/地雷警告 -->
+
+### 2026-12-17 11:04 [maintain] Claude Code (Opus 5.5)
+
+- 完成了什麼: 自母倉 `Andy_AI_AGENT_WorkFlow` 同步模板 6 雙 hook 至 `hook-rev: 1`（D52 五檢：日誌時間、鎖定區保護、md 相對連結、韓文、已刪字串殘留；缺 perl 自動略過）；`AGENTS.md` 未變（仍 v21）。經 `workflow_upgrade.py --apply`。
+- 驗證方式: 本倉 hook 與母倉 `cmp` byte 一致；母倉 `run_tests.py` 5/5 PASS（hooks 87）。使用者已審閱結案（母倉 user 2026-12-17 11:03「我看過 直接部屬」）。
+- 下一個 agent 該做什麼: 無。若 D52 誤擋：修內容或改走 `[plan]`，禁 `--no-verify`；誤報回報母倉（D52 步驟⑤試行 2 週統計）。
+- 地雷警告: 新 hook 依賴 perl（macOS/Git for Windows 內建）。
 
 ### 2026-12-03 14:44 [maintain] Claude Code
 
