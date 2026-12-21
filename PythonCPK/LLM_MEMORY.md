@@ -6,14 +6,15 @@
 
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: build（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
-- 最後更新: 2026-12-21 09:57 / 當時階段: build
+- 目前階段: plan（user 2026-12-21 一次授權：v22 記憶分層搬移，完成後切回 build）
+- 最後更新: 2026-12-21 10:11 / 當時階段: plan
 - 交接基準 commit: c67ac7d [build] FibonacciSpiralDotPattern v22 遷移完切回 build
 - 進行中任務: 等待新 session/新工具審閱 `package.yml` 與 `.gitignore` 異動（CI 實測已通過，見〈交接日誌〉最上方條目的檢查點 1-5）
 - 阻塞點: 無（舊版控已清零；整併已於 2026-12-03 14:44 審結）
+
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
 
-### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
+### B1. 架構決策草稿(定案後移至 COMPONENT_MAP.md L1)
 
 | # | 決策 | 理由 | 狀態 |
 |---|------|------|------|
@@ -68,7 +69,7 @@
 - 下一個 agent 該做什麼: 本次改動需要審閱：對照 Online v13 模板確認條文一致且 A 區進行中任務未遭改寫；並於〈阻塞點〉續列前次待審。等待 `new session` 審閱。
 - 地雷警告: 〈交接日誌〉約 12.0 KB（>10 KB），接續工作須依 §0 壓縮
 
-## D. 已封存結論(自〈交接日誌〉搬入,唯讀)
+## D. 已封存結論(自〈交接日誌〉壓縮搬入,唯讀)
 
 原文保留於 [`ARCHIVE.md`](./ARCHIVE.md)；不衰減知識已萃取至 [`COMPONENT_MAP.md`](./COMPONENT_MAP.md)。
 
@@ -76,6 +77,4 @@
 - **2026-07-26 [build]** `.github/workflows/package.yml` 補齊 `workflow_dispatch`、`upload-artifact@v4` 與 `refs/tags/` guard（CI run `30203433189` 綠燈）；新增 `.gitignore` 8 規則並移除 `.pyc` 追蹤；README 調整為 H3 分段版式；07-26 待審 5 檢查點保留於〈阻塞點〉。
 - **2026-07-06 [plan/build]** 導入 Playbook v1→v2 並推送 `7ca4b86..7b6d112`。
 
-## E. 專案技術脈絡
-
-自 Playbook v10 起，建置／測試指令與發版契約改記於 [`COMPONENT_MAP.md`](./COMPONENT_MAP.md)（不衰減層），不再記載於本檔。
+<!-- 專案技術脈絡（建置指令、測試指令、程式碼慣例）自 v10 起一律記載於同目錄的 COMPONENT_MAP.md（見 AGENTS.md §0）。 -->

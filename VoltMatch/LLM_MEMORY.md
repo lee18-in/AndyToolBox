@@ -8,15 +8,16 @@
 
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: build（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
-- 最後更新: 2026-12-21 09:57 / 當時階段: build
+- 目前階段: plan（user 2026-12-21 一次授權：v22 記憶分層搬移，完成後切回 build）
+- 最後更新: 2026-12-21 10:11 / 當時階段: plan
 - 交接基準 commit: dd69d64 [maintain] QrcodeGenerator v22 遷移完切回 maintain
 - 遠端狀態: 已整併入 `AndyToolBox/VoltMatch/` 隨新倉首推 `origin/main`（不記雜湊，見 AGENTS.md §2）
 - 進行中任務: 不同作業系統的uiux相容 畫面顯示 字形排版調整 for 不同作業系統(已完成 Circuit 電路圖區塊)
 - 阻塞點: 無（舊版控已清零；整併已於 2026-12-03 14:44 審結）
+
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
 
-### B1. 架構決策(已定案後鎖定,建置/維運階段不得改)
+### B1. 架構決策草稿(定案後移至 COMPONENT_MAP.md L1)
 
 | # | 決策 | 理由 | 狀態 |
 |---|------|------|------|
@@ -83,7 +84,7 @@
 - 下一個 agent 該做什麼: 本次改動需要審閱: ①`*.AppImage` 置於全域〈Binary files〉區(非 `bin/` 限定)是否過寬——若未來要版控範例 AppImage 會被擋;②`bin/` 現已無任何版控檔案,確認 README〈⬇️ Download〉段與 `package.yml` 是否有指向 `bin/` 的路徑失效(本次未檢查);③42.1MB 仍在 git 歷史,是否要裁示 rewrite history。續行 B2 Windows 實機驗證 UI。等待新 session/新工具審閱。
 - 地雷警告: 接手時 `core.hooksPath` 為空,hook 未生效(已於 10:39 對本機 12 個 repo 重設,並經反向測試確認兩支 hook 均能攔截);此設定不隨 clone 帶過來,換機器必須重設,已記入 `COMPONENT_MAP.md` §8。
 
-## D. 已封存結論(自〈總結封存〉搬入,唯讀)
+## D. 已封存結論(自〈交接日誌〉壓縮搬入,唯讀)
 
 原文保留於 [`ARCHIVE.md`](./ARCHIVE.md)；不衰減知識已萃取至 [`COMPONENT_MAP.md`](./COMPONENT_MAP.md)。
 
@@ -97,6 +98,4 @@
 - **2026-08-27 [build] / 08-24 / 07-26 21:55** 移出 `bin/VoltMatch.exe`、`環境部屬.md` 補 Linux 指令、`CircuitCanvas` 動態排版防無限重繪（詳 `COMPONENT_MAP.md` §6–§8）。
 - **2026-07-05～07-06** 導入 AI 工作流並升級 Playbook v1→v2，驗證 Git Hooks 攔截正常。
 
-## E. 專案技術脈絡(依專案填寫,agent 得隨專案實況更新,保持精簡)
-
-自 Playbook v10 起，建置／測試指令與程式碼慣例改記於 [`COMPONENT_MAP.md`](./COMPONENT_MAP.md) §1（不衰減層）——這類資訊不會過期作廢，不該放在會被封存的本檔。
+<!-- 專案技術脈絡（建置指令、測試指令、程式碼慣例）自 v10 起一律記載於同目錄的 COMPONENT_MAP.md（見 AGENTS.md §0）。 -->

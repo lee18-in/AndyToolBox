@@ -62,6 +62,7 @@
 - 原 §8 附帶發現 (a)(b)(c)：2026-08-25 v9 曾於 08-27 下壓漏審後於 v10 補看 diff；#10 實測誤差「最舊 10 筆 10.9 KB／14 筆 24.3 KB」；`LLM_MEMORY.md` 實測為 LF 而非 CRLF（已於 2026-11-18 修正 §7）。
 
 ---
+
 ### 2026-09-03 11:26 [build] 使用工具: Claude Sonnet 5 (Claude Code)
 
 - 完成了什麼: 依使用者指示,建立 `COMPONENT_MAP.md` 草稿並在 `LLM_MEMORY.md` 開頭加入指向它的提示。`COMPONENT_MAP.md` 內容係實際讀取 `main.py`、`ui_components.py`、`calculation_worker.py`、`utils.py`、`config.py` 全文後整理:§0 模組關聯圖(資料流,含 main.py↔calculation_worker.py 的 dict-in/queue-out 隱性介面說明)、§1 核心資料流物件表(worker_calculation、run_calculation_trigger、check_queue、preprocess_display_data、utils.py 六個純函式,逐一列輸入/輸出/關聯/驗證狀態)、§2 UI 元件表(FilterWindow、CompactSolverFrame、CircuitCanvas、NotesFrame、configure_system_settings)、§3 main.py 次要 UI glue 方法分類清單(未逐一展開)、§4 config.py 說明、§5 已知落差與後續建議(含測試優先順序建議、與 §B3 中期目標的關聯)。驗證狀態欄位皆據實填寫:專案無 `tests/` 目錄、`requirements.txt` 未列測試框架,故多數物件標記 ❌ 未驗證;`CircuitCanvas`/`configure_system_settings` 依 2026-07-26 22:25 交接日誌的 xvfb-run 手動驗證紀錄標記為 ⚠️ 部分驗證(僅 Linux,且該筆日誌本身仍在待審閱堆疊中)。同時依 §2 規則,把〈目前狀態〉的「交接基準 commit」由舊值 `7219204` 覆蓋為當下 HEAD `0e0176e`(覆蓋前已確認上一筆 2026-08-27 18:28 日誌未標「需要審閱」,依規則順序可直接覆蓋)。未觸碰 `AGENTS.md`。尚未 commit,等待使用者確認後再進行。
