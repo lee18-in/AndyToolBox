@@ -68,5 +68,5 @@ FibonacciSpiralDotPattern/
 
 ### 環境隱性條件與已知地雷
 
-1. **macOS 首次啟動 `matplotlib` 看似卡住（2026-09-08 實測已驗證）** #職人候選：首次 `import matplotlib.pyplot` 會呼叫 `system_profiler -xml SPFontsDataType` 建立字型快取（如 `~/.matplotlib/fontlist-v390.json`）；建完後匯入僅約 `0.21s`。**切勿在首次建快取期間按 `Ctrl-C` 中斷**，否則下次啟動會重頭掃描。
+1. **macOS 首次啟動 `matplotlib` 看似卡住（2026-09-08 實測已驗證）** → 已收入 `CR-MAC-004`：首次 `import matplotlib.pyplot` 會呼叫 `system_profiler -xml SPFontsDataType` 建立字型快取（如 `~/.matplotlib/fontlist-v390.json`）；建完後匯入僅約 `0.21s`。**切勿在首次建快取期間按 `Ctrl-C` 中斷**，否則下次啟動會重頭掃描。
 2. **`core.hooksPath` 屬本機設定**：新 clone 或換機後須依 `AGENTS.md` §0 自檢確認 `core.hooksPath=scripts/hooks`。

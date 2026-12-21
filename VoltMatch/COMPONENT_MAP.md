@@ -150,7 +150,7 @@ main.py: class RVDSApp
 - 使用者已手動調整 `config.py`：`FONTSIZE` 12→10、`WINDOWS_SIZE`／`MIN_WINDOW_SIZE` → 1680x1000。**這些是使用者的偏好值，不要「優化」回去。**
 - Git hooks 統一置於上層 `AndyToolBox/` 根目錄（`git config core.hooksPath scripts/hooks`，`.gitattributes` 含 `scripts/hooks/* text eol=lf`）。hook 會擋：commit 訊息格式、未同步 `LLM_MEMORY.md`。**不得用 `--no-verify` 繞過。**
 - 專案在 Linux 與 Windows 兩種環境下都被開發過；`LLM_MEMORY.md` 實測為 LF（`git ls-files --eol`：`i/lf w/lf`），`scripts/hooks/*` 由 `.gitattributes` 強制 LF。
-- Linux 開發機的已知環境事實（2026-07-29 診斷）：`/usr/bin/python3: No module named pip` 是 Ubuntu 拆包 + PEP 668 的**預期行為，不是故障**；VSCode Python Envs 擴充每次會先探測 `uv --version`，沒裝 uv 會退回較慢的 `python -m venv` + pip 路徑（該機已裝 uv 0.12.0 於 `~/.local/bin`）。 #職人候選
+- Linux 開發機的已知環境事實（2026-07-29 診斷）：`/usr/bin/python3: No module named pip` 是 Ubuntu 拆包 + PEP 668 的**預期行為，不是故障**；VSCode Python Envs 擴充每次會先探測 `uv --version`，沒裝 uv 會退回較慢的 `python -m venv` + pip 路徑（該機已裝 uv 0.12.0 於 `~/.local/bin`）。 → 已收入 `CR-PY-001`
 
 ---
 

@@ -72,7 +72,7 @@ QrcodeGenerator/
 
 ### 環境隱性條件、地雷與驗證台帳
 
-1. **`.gitignore` 引號語法地雷（2026-09-12 事故根因）** #職人候選：過去 `.gitignore` 寫成 `"venv/"`（帶雙引號）從未生效，導致 1,327 個 Linux `venv/` 檔（32.9 MB）與 `bin/` 執行檔（53.5 MB）進版控。現已改為 `venv*/`、`.venv*/`、`bin/*.AppImage`、`bin/*.exe`、`build/`、`dist/`、`*.spec`，並以 `git filter-repo` 自全歷史清除（`.git` 65 MB → 180 KB）。
+1. **`.gitignore` 引號語法地雷（2026-09-12 事故根因）** → 已收入 `CR-GIT-001`：過去 `.gitignore` 寫成 `"venv/"`（帶雙引號）從未生效，導致 1,327 個 Linux `venv/` 檔（32.9 MB）與 `bin/` 執行檔（53.5 MB）進版控。現已改為 `venv*/`、`.venv*/`、`bin/*.AppImage`、`bin/*.exe`、`build/`、`dist/`、`*.spec`，並以 `git filter-repo` 自全歷史清除（`.git` 65 MB → 180 KB）。
 2. **`*.spec` 規則注意**：目前 repo 無追蹤任何 `.spec` 檔；日後若需版控自訂 PyInstaller `.spec`，須調整 `.gitignore` 排除。
 3. **`core.hooksPath` 屬本機設定**：新 clone 或換機後須依 `AGENTS.md` §0 自檢確認 `core.hooksPath=scripts/hooks`（搭配 `.gitattributes` 鎖定 `scripts/hooks/* text eol=lf`）。
 
