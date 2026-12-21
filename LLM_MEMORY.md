@@ -6,8 +6,8 @@
 
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: plan（user 2026-12-21 一次授權切 plan 遷移 v22，完成後切回 maintain；前 maintain）
-- 最後更新: 2026-12-21 09:56 / 當時階段: plan
+- 目前階段: maintain（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
+- 最後更新: 2026-12-21 09:56 / 當時階段: maintain
 - 交接基準 commit: cf23b73 [maintain] 同步母倉 D52 hook（hook-rev 1）
 - 進行中任務: 5 工具整併為 AndyToolBox 已審結（2026-12-03 14:44 new session 通過）。
 - 阻塞點: 無
