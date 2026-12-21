@@ -2,6 +2,8 @@
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
 
+層級: L1+L2（L1＝〈六十秒進入狀況〉＋〈專案根本法〉；L2＝〈專案環境〉；規則見 AGENTS.md §0）
+
 ## 0. 六十秒進入狀況
 
 - **專案定位**：PyQt6 桌面製程能力分析（CPK）工具，入口為 `app.py`。
@@ -12,7 +14,48 @@
 
 ---
 
-## 1. 專案結構與發版契約
+## 專案根本法（L1；僅 `[plan]` 可刪改）
+
+<!-- LOCKED:START -->
+### 最終目標
+
+- （待 user 定案）
+
+### 長期目標
+
+### 中期目標
+
+### 系統架構
+
+- 見〈六十秒〉；結構與發版契約見〈專案環境〉。
+
+### 核心決策與否決
+
+1. **維持 tag-only 自動打包（2026-07-26 使用者裁定）**：不新增 `on.push.branches: [main]`，避免改 `README.md` 觸發約 6 分鐘打包與 ~350 MB artifact 浪費。
+2. **`.gitignore` 8 條防誤納規則（2026-07-26）**：涵蓋 `__pycache__/`、`*.pyc`、`.venv/`、`build/`、`dist/`、`*.spec`、`*.AppImage`、`AppDir/`；已將早期誤追蹤之 `__pycache__/app.cpython-312.pyc` 以 `git rm --cached` 移出索引。
+3. **AppImage 圖示隱性依賴**：fallback 圖示依賴 PIL（由 `matplotlib` 間接帶入 Pillow，`requirements.txt` 未直接列出）；若日後移除 `matplotlib` 須補列 `Pillow`。
+4. **Git Hooks 約束**：本倉啟用 `core.hooksPath=scripts/hooks`，`.gitattributes` 含 `scripts/hooks/* text eol=lf`；遵守 `AGENTS.md` §3 與 §0 自檢，不得以 `--no-verify` 略過。
+
+---
+
+### 本專案例外條款
+
+- （無）
+
+### 本專案相關職人主題
+
+- （無）
+<!-- LOCKED:END -->
+
+## 專案環境（L2；隨時更新）
+
+### 子檔指路表
+
+| 子檔 path | 觸發情境 |
+|-|-|
+| （無） | |
+
+### 專案結構與發版契約
 
 - **核心檔案**：`app.py`（GUI 與分析邏輯）、`DATA.csv`、`requirements.txt`、`.gitignore`；CI workflow 位於上層 `../.github/workflows/pythoncpk-package.yml`，`.gitattributes` 與 `scripts/hooks/` 統一由上層 `AndyToolBox/` 根目錄管轄。
 - **CI 打包（`../.github/workflows/pythoncpk-package.yml`）**：
@@ -27,16 +70,7 @@
 
 ---
 
-## 2. 決策理由、環境隱性條件與地雷
-
-1. **維持 tag-only 自動打包（2026-07-26 使用者裁定）**：不新增 `on.push.branches: [main]`，避免改 `README.md` 觸發約 6 分鐘打包與 ~350 MB artifact 浪費。
-2. **`.gitignore` 8 條防誤納規則（2026-07-26）**：涵蓋 `__pycache__/`、`*.pyc`、`.venv/`、`build/`、`dist/`、`*.spec`、`*.AppImage`、`AppDir/`；已將早期誤追蹤之 `__pycache__/app.cpython-312.pyc` 以 `git rm --cached` 移出索引。
-3. **AppImage 圖示隱性依賴**：fallback 圖示依賴 PIL（由 `matplotlib` 間接帶入 Pillow，`requirements.txt` 未直接列出）；若日後移除 `matplotlib` 須補列 `Pillow`。
-4. **Git Hooks 約束**：本倉啟用 `core.hooksPath=scripts/hooks`，`.gitattributes` 含 `scripts/hooks/* text eol=lf`；遵守 `AGENTS.md` §3 與 §0 自檢，不得以 `--no-verify` 略過。
-
----
-
-## 3. 驗證台帳
+### 驗證台帳
 
 | 日期 | 驗證項目 | 環境與方法 | 結果 |
 |---|---|---|---|

@@ -1,6 +1,8 @@
 # ARCHIVE.md — 已封存交接日誌（唯讀，不在強制閱讀清單）
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
+
+層級: L4 冷封存
 >
 > 依 `AGENTS.md` §0〈防膨脹維護〉封存。不衰減知識已萃取至 [`COMPONENT_MAP.md`](./COMPONENT_MAP.md)；摘要索引見 [`LLM_MEMORY.md`](./LLM_MEMORY.md)〈D. 已封存結論〉。首次封存：2026-11-18。
 
