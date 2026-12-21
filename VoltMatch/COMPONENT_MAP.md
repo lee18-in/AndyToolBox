@@ -1,6 +1,8 @@
 # COMPONENT_MAP.md — 專案知識庫（不衰減層）
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
+
+層級: L1+L2（L1＝〈六十秒進入狀況〉＋〈專案根本法〉；L2＝〈專案環境〉；規則見 AGENTS.md §0）
 >
 > **分工與抽查**：存放「程式碼裡沒有、且不隨時間失效」的事實（見 `AGENTS.md` §0）。內容與程式碼不符時一律以程式碼為準；每個主張附 `file:line` 供抽查。失效或被 Playbook 取代之舊紀錄見 [`ARCHIVE.md`](./ARCHIVE.md)。
 
@@ -39,30 +41,26 @@
 
 ---
 
-## 2. 模組關聯圖
+## 專案根本法（L1；僅 `[plan]` 可刪改）
 
-```
-config.py  (純常數，無 import、無 def、無副作用)
-   ↑ 被 import
-   ├── utils.py               (純函式，無狀態，無 tkinter 依賴)
-   ├── calculation_worker.py  (背景執行緒運算)
-   ├── ui_components.py       (Tkinter 元件)
-   └── main.py                (進入點 / orchestrator)
+<!-- LOCKED:START -->
+### 最終目標
 
-utils.py ← 被 import ── calculation_worker.py、main.py
+- （待 user 定案）
 
-main.py: class RVDSApp
-   ├─→ 持有 ui_components 的 CompactSolverFrame / CircuitCanvas / NotesFrame
-   ├─→ 動態建立 ui_components.FilterWindow
-   └─→ threading.Thread → calculation_worker.worker_calculation(params, msg_queue)
-                                   │
-                                   ▼ queue.Queue（跨執行緒唯一溝通管道）
-                          RVDSApp.check_queue()（root.after 輪詢）
-```
+### 長期目標
 
----
+### 中期目標
 
-## 3. 唯一的執行緒邊界（改壞機率最高處）
+- [ ] 核心計算邏輯 API 化：重構計算模組，定義標準化的輸入變數與輸出格式介面，將運算邏輯與 UI 介面解耦。
+
+### 系統架構
+
+- 見〈專案環境〉模組關聯圖；執行緒邊界紅線見下方核心決策。
+
+### 核心決策與否決
+
+#### 唯一的執行緒邊界（改壞機率最高處）
 
 `main.py` 與 `calculation_worker.py` **沒有直接的函式回傳值**，全靠 dict-in / queue-out。以下都是讀簽章看不出來的約束：
 
@@ -91,29 +89,7 @@ worker 內一律 `p['key']` 直接取值、**無預設值保護，少一個 key 
 
 ---
 
-## 4. 容易猜錯的關聯（否定性事實，自己查很貴）
-
-- **`CompactSolverFrame`（Quick Solver）與計算引擎沒有資料交換。** 它是獨立的分壓公式反算器，只在 [main.py:390-401](main.py#L390-L401) 被 `run_calculation_trigger` **單向寫入** `target_mode` 與 V_Target／V_Ref／R_Low 鎖定值；它算出的結果不會回流進 `params`。
-- **`CircuitCanvas.draw_circuit()`（[ui_components.py:261](ui_components.py#L261)）只在 [main.py:253](main.py#L253) 被直接呼叫一次做初繪**，之後全由 [main.py:89](main.py#L89) 對 `r_hi_mode` 的 `trace_add` 與自身 `<Configure>` 綁定觸發。
-- **`FilterWindow` 用 callback 回傳結果、不是 return。** [main.py:614](main.py#L614) 以 `lambda res: self.set_filter(col_idx, res)` 建立，關窗時才觸發表格重繪。
-- **會寫檔的只有兩個方法**：`save_notes_as`（[main.py:287](main.py#L287)，可存 .csv／.txt）與 `export_csv`（[main.py:631](main.py#L631)）。另 `show_about`（[main.py:671](main.py#L671)）會**讀** `CREDITS.txt`，路徑經 `utils.get_resource_path()` 解析，開發環境與 PyInstaller 打包後不同。
-
----
-
-## 5. config.py 影響面
-
-純常數，被所有模組 import。改任一值等於同時改掉所有模組的預設行為，其中**直接影響計算結果與效能**的是：
-
-- `PRECISION_DIGITS`(4) — 電阻值與容差的四捨五入位數
-- `WORKER_MAX_RETRY`(40) / `WORKER_CHUNK_SIZE`(500) — 收緊迴圈次數上限、R_Low 分塊大小
-- `MAX_TOLERANCE`(5) / `MIN_TOLERANCE`(0.00001) — worker 自動放寬的天花板與階梯級距
-- `E24_BASE` / `E96_BASE` — 電阻表本體，經 `utils.get_resistor_list()` 展開 7 個倍率
-
-另有一個**不在 config 裡**的寫死上限：`len(r_hi1_rng) * len(r_hi2_rng) > 50_000_000` 直接回 error（[calculation_worker.py:41](calculation_worker.py#L41)）。
-
----
-
-## 6. 決策與否決紀錄（為什麼是這樣 — 別「順手改回去」）
+#### 決策與否決紀錄（為什麼是這樣 — 別「順手改回去」）
 
 > LLM 換手失憶最貴的兩種知識：**決策的理由**、**試過但不行的方案**。沒有這節，下一個 agent 會重新提出已經被否決的做法。
 
@@ -132,17 +108,79 @@ worker 內一律 `p['key']` 直接取值、**無預設值保護，少一個 key 
 
 ---
 
-## 7. 環境現場知識（隱性條件，換機器／換人就會忘）
+### 本專案例外條款
+
+- （無）
+
+### 本專案相關職人主題
+
+- （無）
+<!-- LOCKED:END -->
+
+## 專案環境（L2；隨時更新）
+
+### 子檔指路表
+
+| 子檔 path | 觸發情境 |
+|-|-|
+| （無） | |
+
+### 模組關聯圖
+
+```
+config.py  (純常數，無 import、無 def、無副作用)
+   ↑ 被 import
+   ├── utils.py               (純函式，無狀態，無 tkinter 依賴)
+   ├── calculation_worker.py  (背景執行緒運算)
+   ├── ui_components.py       (Tkinter 元件)
+   └── main.py                (進入點 / orchestrator)
+
+utils.py ← 被 import ── calculation_worker.py、main.py
+
+main.py: class RVDSApp
+   ├─→ 持有 ui_components 的 CompactSolverFrame / CircuitCanvas / NotesFrame
+   ├─→ 動態建立 ui_components.FilterWindow
+   └─→ threading.Thread → calculation_worker.worker_calculation(params, msg_queue)
+                                   │
+                                   ▼ queue.Queue（跨執行緒唯一溝通管道）
+                          RVDSApp.check_queue()（root.after 輪詢）
+```
+
+---
+
+### 容易猜錯的關聯（否定性事實，自己查很貴）
+
+- **`CompactSolverFrame`（Quick Solver）與計算引擎沒有資料交換。** 它是獨立的分壓公式反算器，只在 [main.py:390-401](main.py#L390-L401) 被 `run_calculation_trigger` **單向寫入** `target_mode` 與 V_Target／V_Ref／R_Low 鎖定值；它算出的結果不會回流進 `params`。
+- **`CircuitCanvas.draw_circuit()`（[ui_components.py:261](ui_components.py#L261)）只在 [main.py:253](main.py#L253) 被直接呼叫一次做初繪**，之後全由 [main.py:89](main.py#L89) 對 `r_hi_mode` 的 `trace_add` 與自身 `<Configure>` 綁定觸發。
+- **`FilterWindow` 用 callback 回傳結果、不是 return。** [main.py:614](main.py#L614) 以 `lambda res: self.set_filter(col_idx, res)` 建立，關窗時才觸發表格重繪。
+- **會寫檔的只有兩個方法**：`save_notes_as`（[main.py:287](main.py#L287)，可存 .csv／.txt）與 `export_csv`（[main.py:631](main.py#L631)）。另 `show_about`（[main.py:671](main.py#L671)）會**讀** `CREDITS.txt`，路徑經 `utils.get_resource_path()` 解析，開發環境與 PyInstaller 打包後不同。
+
+---
+
+### config.py 影響面
+
+純常數，被所有模組 import。改任一值等於同時改掉所有模組的預設行為，其中**直接影響計算結果與效能**的是：
+
+- `PRECISION_DIGITS`(4) — 電阻值與容差的四捨五入位數
+- `WORKER_MAX_RETRY`(40) / `WORKER_CHUNK_SIZE`(500) — 收緊迴圈次數上限、R_Low 分塊大小
+- `MAX_TOLERANCE`(5) / `MIN_TOLERANCE`(0.00001) — worker 自動放寬的天花板與階梯級距
+- `E24_BASE` / `E96_BASE` — 電阻表本體，經 `utils.get_resistor_list()` 展開 7 個倍率
+
+另有一個**不在 config 裡**的寫死上限：`len(r_hi1_rng) * len(r_hi2_rng) > 50_000_000` 直接回 error（[calculation_worker.py:41](calculation_worker.py#L41)）。
+
+---
+
+### 環境現場知識（隱性條件，換機器／換人就會忘）
 
 - **使用者的顯示環境 tk scaling ≈ 2.0**，同一份程式在他機器上左欄自然高度約 792px（而非開發實測的 648px）。任何寫死像素的排版都要考慮這點。
 - 使用者已手動調整 `config.py`：`FONTSIZE` 12→10、`WINDOWS_SIZE`／`MIN_WINDOW_SIZE` → 1680x1000。**這些是使用者的偏好值，不要「優化」回去。**
 - Git hooks 統一置於上層 `AndyToolBox/` 根目錄（`git config core.hooksPath scripts/hooks`，`.gitattributes` 含 `scripts/hooks/* text eol=lf`）。hook 會擋：commit 訊息格式、未同步 `LLM_MEMORY.md`。**不得用 `--no-verify` 繞過。**
 - 專案在 Linux 與 Windows 兩種環境下都被開發過；`LLM_MEMORY.md` 實測為 LF（`git ls-files --eol`：`i/lf w/lf`），`scripts/hooks/*` 由 `.gitattributes` 強制 LF。
-- Linux 開發機的已知環境事實（2026-07-29 診斷）：`/usr/bin/python3: No module named pip` 是 Ubuntu 拆包 + PEP 668 的**預期行為，不是故障**；VSCode Python Envs 擴充每次會先探測 `uv --version`，沒裝 uv 會退回較慢的 `python -m venv` + pip 路徑（該機已裝 uv 0.12.0 於 `~/.local/bin`）。
+- Linux 開發機的已知環境事實（2026-07-29 診斷）：`/usr/bin/python3: No module named pip` 是 Ubuntu 拆包 + PEP 668 的**預期行為，不是故障**；VSCode Python Envs 擴充每次會先探測 `uv --version`，沒裝 uv 會退回較慢的 `python -m venv` + pip 路徑（該機已裝 uv 0.12.0 於 `~/.local/bin`）。 #職人候選
 
 ---
 
-## 8. 驗證台帳
+### 驗證台帳
 
 **全專案無自動化測試**：沒有 `tests/` 目錄，`requirements.txt` 只有 `numpy`、`tksheet`。所有驗證都是手動的。
 
@@ -163,13 +201,13 @@ worker 內一律 `p['key']` 直接取值、**無預設值保護，少一個 key 
 
 > 2026-09-03 v10 審閱附帶發現（歷史紀錄，非現役規格）已移至 [`ARCHIVE.md`](./ARCHIVE.md)。
 
-### 缺口
+#### 缺口
 
 - **Windows／macOS 實機：零驗證紀錄。** 所有 UI 驗證都只在 Linux + Xvfb 做過，而 `CircuitCanvas` 與 `configure_system_settings` 正是依作業系統分支的程式碼。這是 `LLM_MEMORY.md` §B2「跨作業系統 UI/UX 相容」的主要風險。
 - **`calculation_worker.worker_calculation` 從未被任何形式驗證過** — 包含組合搜尋、自動放寬（階梯倍增）與自動收緊（動態衰減因子）三段核心邏輯。它是全專案唯一的計算來源，卻是驗證覆蓋最薄的地方。
 - `utils.py` 六個純函式無任何驗證。
 
-### 若要開始補測試的建議順序
+#### 若要開始補測試的建議順序
 
 1. `utils.py` — 純函式、零 UI 依賴、最好測
 2. `worker_calculation` — 純邏輯，塞一個假 `queue.Queue` 斷言訊息序列即可，不需要 UI
