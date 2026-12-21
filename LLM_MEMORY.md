@@ -2,11 +2,13 @@
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
 
+層級: L3 工作記憶（規則見 AGENTS.md）
+
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: maintain
-- 最後更新: 2026-12-17 11:04 / 當時階段: maintain
-- 交接基準 commit: 62e1d9a [build] 同步 Online v21 快速修憲授權條文
+- 目前階段: plan（user 2026-12-21 一次授權切 plan 遷移 v22，完成後切回 maintain；前 maintain）
+- 最後更新: 2026-12-21 09:56 / 當時階段: plan
+- 交接基準 commit: cf23b73 [maintain] 同步母倉 D52 hook（hook-rev 1）
 - 進行中任務: 5 工具整併為 AndyToolBox 已審結（2026-12-03 14:44 new session 通過）。
 - 阻塞點: 無
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 已定案)
@@ -22,17 +24,18 @@
 - [x] 建立 `AndyToolBox` 根層骨架、搬入 5 工具、改寫 3 支 monorepo CI workflow 並推上公開遠端倉
 - [ ] 完成初始整併審閱（或 user 簽結）並確認遠端 5 舊倉刪除狀態
 
-### B3. 中期目標(本月)
-
-- [ ] 實測各工具前綴 tag 或 `workflow_dispatch` CI 打包流程
-
-### B4. 長期目標
-
-- [ ] 維持根層與 5 子工具獨立交接與憲法同步
+<!-- 中／長期目標屬 L1，見同 dir COMPONENT_MAP.md〈專案根本法〉 -->
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
 
 <!-- 規則見 AGENTS.md §0/§2；標題：### YYYY-MM-DD HH:MM [階段] <工具>；欄：完成了什麼/驗證方式/下一個 agent 該做什麼/地雷警告 -->
+
+### 2026-12-21 09:56 [plan] Claude Code (Opus 5.5) 雲端
+
+- 完成了什麼: user 12-21 授權 v22 遷移；依 D42 整份覆蓋 Online v21→v22（舊版留存 Git hash `a159635`）；補配套 0 檔；無待審已覆蓋交接基準為 `cf23b73`。
+- 驗證方式: ①③ finalize 已驗；②完成（原§2 決策與否決→L1 核心決策；§1 結構子專案契約、§3 地雷、§4 台帳→L2；六十秒留首）；④不適用（已核§3 地雷 3 條：*.spec 規則屬本倉；hooksPath、編碼聲明已屬母倉 #職人候選，不重複標）；AGENTS.md 與 bundled v22 逐 byte 一致（16,234 B）。
+- 下一個 agent 該做什麼: 本次改動需要審閱：`git diff cf23b73..HEAD` 核對 Online v22 條文一致且 A 區進行中任務未改寫。等待 new session（或 `/clear` 清空 context，建議換模型）審閱。
+- 地雷警告: 禁自審；未經 user 明示不 push；配套警告 無；hooksPath 保留。
 
 ### 2026-12-17 11:04 [maintain] Claude Code (Opus 5.5)
 
