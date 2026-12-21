@@ -7,8 +7,8 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: build（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
-- 最後更新: 2026-12-21 10:11 / 當時階段: build
-- 交接基準 commit: bcb65e9 [build] VoltMatch v22 遷移完切回 build
+- 最後更新: 2026-12-21 10:35 / 當時階段: build
+- 交接基準 commit: 0e6ff4e [build] AndyToolBox v22 記憶搬移完切回 build（4 個 WF）
 - 進行中任務: 測試中
 - 阻塞點: 無（舊版控已清零；整併已於 2026-12-03 14:44 審結）
 
@@ -26,6 +26,13 @@
 <!-- 中／長期目標屬 L1，見同 dir COMPONENT_MAP.md〈專案根本法〉 -->
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
+
+### 2026-12-21 10:35 [build] Antigravity
+
+- 完成了什麼: new session 審閱 v22 遷移（`bcb65e9..HEAD`）：Pass（內容零遺失、L1/L2 分層、B1、指路、目標標題、規則合規）；覆蓋交接基準。
+- 驗證方式: `git diff bcb65e9..HEAD` 逐段比對、`workflow_check.py` 0 FAIL。
+- 下一個 agent 該做什麼: 無
+- 地雷警告: 接手自檢原 core.hooksPath 空，已設 scripts/hooks 並 chmod +x；僅本地提交未 push。
 
 ### 2026-12-21 09:57 [plan] Claude Code (Opus 5.5) 雲端
 
