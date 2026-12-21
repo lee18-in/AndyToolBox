@@ -6,8 +6,8 @@
 
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: plan（user 2026-12-21「切 plan」：填 L1 職人主題，完成後切回 maintain）
-- 最後更新: 2026-12-21 12:32 / 當時階段: plan
+- 目前階段: maintain（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
+- 最後更新: 2026-12-21 12:32 / 當時階段: maintain
 - 交接基準 commit: cf02200 [build] #職人候選 改指路（已收入母倉 crafts）
 - 進行中任務: 測試現有功能，邊用邊測發現並修復 bug
 - 阻塞點: 12-21 12:32 L1〈本專案相關職人主題〉填 git-and-shell（user 12-21 裁 1A）。本次改動需要審閱：`git diff f9f3a12..HEAD -- COMPONENT_MAP.md LLM_MEMORY.md`；等待 new session 審閱；無（舊版控已清零；整併已於 2026-12-03 14:44 審結）
