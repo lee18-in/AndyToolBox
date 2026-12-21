@@ -2,6 +2,8 @@
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
 
+層級: L1+L2（L1＝〈六十秒進入狀況〉＋〈專案根本法〉；L2＝〈專案環境〉；規則見 AGENTS.md §0）
+
 ## 0. 六十秒進入狀況
 
 - **專案定位**：以 Python 3 + Tkinter + RS232（SCPI 指令）控制可程式化直流電源供應器之三段式電壓／電流時序與斜坡過渡（Ramp）工具。
@@ -11,7 +13,43 @@
 
 ---
 
-## 1. 專案結構與核心控制契約
+## 專案根本法（L1；僅 `[plan]` 可刪改）
+
+<!-- LOCKED:START -->
+### 最終目標
+
+- （待 user 定案）
+
+### 長期目標
+
+### 中期目標
+
+### 系統架構
+
+- 見〈六十秒〉；核心控制契約見〈專案環境〉。
+
+### 核心決策與否決
+
+- （待歸類）
+
+### 本專案例外條款
+
+- （無）
+
+### 本專案相關職人主題
+
+- （無）
+<!-- LOCKED:END -->
+
+## 專案環境（L2；隨時更新）
+
+### 子檔指路表
+
+| 子檔 path | 觸發情境 |
+|-|-|
+| （無） | |
+
+### 專案結構與核心控制契約
 
 ```
 rs232-vi-sequence-controller/
@@ -29,7 +67,7 @@ rs232-vi-sequence-controller/
 
 ---
 
-## 2. 已知落差與環境地雷
+### 已知落差與環境地雷
 
 1. **檔名落差（已核實）**：`README.md` L41／L45 撰寫檔名為 `RS232.py`，但倉庫實際主程式檔名為 **`232.py`**（尚未修改 README）。
 2. **`core.hooksPath` 屬本機設定**：新 clone 或換機後須依 `AGENTS.md` §0 自檢確認 `core.hooksPath=scripts/hooks`。
