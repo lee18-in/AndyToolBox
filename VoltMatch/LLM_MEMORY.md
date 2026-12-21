@@ -8,8 +8,8 @@
 
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: plan（user 2026-12-21 一次授權：v22 記憶分層搬移，完成後切回 build）
-- 最後更新: 2026-12-21 10:43 / 當時階段: plan
+- 目前階段: build（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
+- 最後更新: 2026-12-21 10:43 / 當時階段: build
 - 交接基準 commit: dd69d64 [maintain] QrcodeGenerator v22 遷移完切回 maintain
 - 遠端狀態: 已整併入 `AndyToolBox/VoltMatch/` 隨新倉首推 `origin/main`（不記雜湊，見 AGENTS.md §2）
 - 進行中任務: 不同作業系統的uiux相容 畫面顯示 字形排版調整 for 不同作業系統(已完成 Circuit 電路圖區塊)
