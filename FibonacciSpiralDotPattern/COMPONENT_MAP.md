@@ -2,6 +2,8 @@
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
 
+層級: L1+L2（L1＝〈六十秒進入狀況〉＋〈專案根本法〉；L2＝〈專案環境〉；規則見 AGENTS.md §0）
+
 ## 0. 六十秒進入狀況
 
 - **專案定位**：以 Python GUI 即時探索與生成費氏數列（Fibonacci）螺旋點陣圖案，並匯出 PNG／SVG／DXF 工程圖的小工具。
@@ -13,7 +15,43 @@
 
 ---
 
-## 1. 專案結構與相依套件
+## 專案根本法（L1；僅 `[plan]` 可刪改）
+
+<!-- LOCKED:START -->
+### 最終目標
+
+- （待 user 定案）
+
+### 長期目標
+
+### 中期目標
+
+### 系統架構
+
+- 見〈六十秒〉；結構與相依套件見〈專案環境〉。
+
+### 核心決策與否決
+
+- （待歸類）
+
+### 本專案例外條款
+
+- （無）
+
+### 本專案相關職人主題
+
+- （無）
+<!-- LOCKED:END -->
+
+## 專案環境（L2；隨時更新）
+
+### 子檔指路表
+
+| 子檔 path | 觸發情境 |
+|-|-|
+| （無） | |
+
+### 專案結構與相依套件
 
 ```
 FibonacciSpiralDotPattern/
@@ -27,7 +65,7 @@ FibonacciSpiralDotPattern/
 
 ---
 
-## 2. 環境隱性條件與已知地雷
+### 環境隱性條件與已知地雷
 
-1. **macOS 首次啟動 `matplotlib` 看似卡住（2026-09-08 實測已驗證）**：首次 `import matplotlib.pyplot` 會呼叫 `system_profiler -xml SPFontsDataType` 建立字型快取（如 `~/.matplotlib/fontlist-v390.json`）；建完後匯入僅約 `0.21s`。**切勿在首次建快取期間按 `Ctrl-C` 中斷**，否則下次啟動會重頭掃描。
+1. **macOS 首次啟動 `matplotlib` 看似卡住（2026-09-08 實測已驗證）** #職人候選：首次 `import matplotlib.pyplot` 會呼叫 `system_profiler -xml SPFontsDataType` 建立字型快取（如 `~/.matplotlib/fontlist-v390.json`）；建完後匯入僅約 `0.21s`。**切勿在首次建快取期間按 `Ctrl-C` 中斷**，否則下次啟動會重頭掃描。
 2. **`core.hooksPath` 屬本機設定**：新 clone 或換機後須依 `AGENTS.md` §0 自檢確認 `core.hooksPath=scripts/hooks`。
