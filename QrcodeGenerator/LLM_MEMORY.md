@@ -7,10 +7,10 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: maintain（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
-- 最後更新: 2026-12-21 12:11 / 當時階段: maintain
-- 交接基準 commit: 0e6ff4e [build] AndyToolBox v22 記憶搬移完切回 build（4 個 WF）
+- 最後更新: 2026-12-21 12:18 / 當時階段: maintain
+- 交接基準 commit: cf02200 [build] #職人候選 改指路（已收入母倉 crafts）
 - 進行中任務: 測試現有功能，邊用邊測發現並修復 bug
-- 阻塞點: 12-21 12:11 `COMPONENT_MAP.md` `#職人候選`→指路 CR-GIT-001（母倉 crafts 收錄）。本次改動需要審閱：`git diff efa56ba..HEAD -- COMPONENT_MAP.md LLM_MEMORY.md`；等待 new session 審閱；無（舊版控已清零；整併已於 2026-12-03 14:44 審結）
+- 阻塞點: 無（舊版控已清零；整併已於 2026-12-03 14:44 審結）
 
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
 
