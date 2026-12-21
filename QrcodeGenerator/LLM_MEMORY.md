@@ -2,11 +2,13 @@
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
 
+層級: L3 工作記憶（規則見 AGENTS.md）
+
 ## A. 目前狀態(每次交接必更新)
 
-- 目前階段: maintain
-- 最後更新: 2026-12-03 14:44 / 當時階段: maintain
-- 交接基準 commit: 4c0fb7b [maintain] 升級 AI agent 工作流憲法至 Online v20
+- 目前階段: plan（user 2026-12-21 一次授權切 plan 遷移 v22，完成後切回 maintain；前 maintain）
+- 最後更新: 2026-12-21 09:57 / 當時階段: plan
+- 交接基準 commit: c81879f [build] PythonCPK v22 遷移完切回 build
 - 進行中任務: 測試現有功能，邊用邊測發現並修復 bug
 - 阻塞點: 無（舊版控已清零；整併已於 2026-12-03 14:44 審結）
 ## B. 規劃(規劃階段 [plan] 專屬區;狀態: 草稿 | 已定案)
@@ -20,15 +22,16 @@
 
 - [ ] 我幫妳測試應用功能，發現並記錄 bug
 
-### B3. 中期目標(本月)
-
-- [ ]
-
-### B4. 長期目標
-
-- [ ]
+<!-- 中／長期目標屬 L1，見同 dir COMPONENT_MAP.md〈專案根本法〉 -->
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
+
+### 2026-12-21 09:57 [plan] Claude Code (Opus 5.5) 雲端
+
+- 完成了什麼: user 12-21 授權 v22 遷移；依 D42 整份覆蓋 Online v21→v22（舊版留存 Git hash `a159635`）；補配套 0 檔；無待審已覆蓋交接基準為 `c81879f`。
+- 驗證方式: ①③ finalize 已驗；②完成（§1 結構 CI 契約、§2 地雷台帳→L2；無決策段；六十秒留首）；④完成（已核§2 地雷 3 條：1 .gitignore 引號語法不生效 標 #職人候選；2 *.spec 本專案；3 hoo…）；AGENTS.md 與 bundled v22 逐 byte 一致（16,234 B）。
+- 下一個 agent 該做什麼: 本次改動需要審閱：`git diff c81879f..HEAD -- QrcodeGenerator` 核對 Online v22 條文一致且 A 區進行中任務未改寫。等待 new session（或 `/clear` 清空 context，建議換模型）審閱。
+- 地雷警告: 禁自審；未經 user 明示不 push；配套警告 無；hooksPath 保留。
 
 ### 2026-12-03 14:44 [maintain] Claude Code
 

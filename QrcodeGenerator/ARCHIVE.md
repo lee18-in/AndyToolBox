@@ -2,6 +2,8 @@
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
 
+層級: L4 冷封存
+
 > [!NOTE]
 > 本檔案依據 `AGENTS.md` §0 防膨脹維護規範建立。
 > 本檔收錄 `QrcodeGenerator` 過往已結案之歷史交接日誌原文。不衰減知識與 `.gitignore`／CI 契約均已萃取至 [`COMPONENT_MAP.md`](COMPONENT_MAP.md)。

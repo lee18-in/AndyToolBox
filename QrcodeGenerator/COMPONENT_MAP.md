@@ -2,6 +2,8 @@
 
 > - **Language and Encoding Standards**: All system files, code annotations, memory files (`LLM_MEMORY.md`), and handover logs for this project are uniformly encoded in **UTF-8** and **Traditional Chinese** by default.
 
+層級: L1+L2（L1＝〈六十秒進入狀況〉＋〈專案根本法〉；L2＝〈專案環境〉；規則見 AGENTS.md §0）
+
 ## 0. 六十秒進入狀況
 
 - **專案定位**：以 Python（Tkinter + Segno + Pillow）開發的進階 QR Code 產生器，支援即時預覽、顏色自訂、容錯/版本/編碼/UTF-8 ECI 設定，以及 PNG／SVG／GIF 輸出。
@@ -14,7 +16,43 @@
 
 ---
 
-## 1. 專案結構與 CI 契約
+## 專案根本法（L1；僅 `[plan]` 可刪改）
+
+<!-- LOCKED:START -->
+### 最終目標
+
+- （待 user 定案）
+
+### 長期目標
+
+### 中期目標
+
+### 系統架構
+
+- 見〈六十秒〉；結構與 CI 契約見〈專案環境〉。
+
+### 核心決策與否決
+
+- （待歸類）
+
+### 本專案例外條款
+
+- （無）
+
+### 本專案相關職人主題
+
+- （無）
+<!-- LOCKED:END -->
+
+## 專案環境（L2；隨時更新）
+
+### 子檔指路表
+
+| 子檔 path | 觸發情境 |
+|-|-|
+| （無） | |
+
+### 專案結構與 CI 契約
 
 ```
 QrcodeGenerator/
@@ -31,9 +69,9 @@ QrcodeGenerator/
 
 ---
 
-## 2. 環境隱性條件、地雷與驗證台帳
+### 環境隱性條件、地雷與驗證台帳
 
-1. **`.gitignore` 引號語法地雷（2026-09-12 事故根因）**：過去 `.gitignore` 寫成 `"venv/"`（帶雙引號）從未生效，導致 1,327 個 Linux `venv/` 檔（32.9 MB）與 `bin/` 執行檔（53.5 MB）進版控。現已改為 `venv*/`、`.venv*/`、`bin/*.AppImage`、`bin/*.exe`、`build/`、`dist/`、`*.spec`，並以 `git filter-repo` 自全歷史清除（`.git` 65 MB → 180 KB）。
+1. **`.gitignore` 引號語法地雷（2026-09-12 事故根因）** #職人候選：過去 `.gitignore` 寫成 `"venv/"`（帶雙引號）從未生效，導致 1,327 個 Linux `venv/` 檔（32.9 MB）與 `bin/` 執行檔（53.5 MB）進版控。現已改為 `venv*/`、`.venv*/`、`bin/*.AppImage`、`bin/*.exe`、`build/`、`dist/`、`*.spec`，並以 `git filter-repo` 自全歷史清除（`.git` 65 MB → 180 KB）。
 2. **`*.spec` 規則注意**：目前 repo 無追蹤任何 `.spec` 檔；日後若需版控自訂 PyInstaller `.spec`，須調整 `.gitignore` 排除。
 3. **`core.hooksPath` 屬本機設定**：新 clone 或換機後須依 `AGENTS.md` §0 自檢確認 `core.hooksPath=scripts/hooks`（搭配 `.gitattributes` 鎖定 `scripts/hooks/* text eol=lf`）。
 
