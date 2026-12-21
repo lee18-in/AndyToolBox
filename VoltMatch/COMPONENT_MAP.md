@@ -14,7 +14,7 @@
 
 | | |
 |---|---|
-| 執行 | `python main.py`（無測試指令，見 §8） |
+| 執行 | `python main.py`（無測試指令，見〈驗證台帳〉） |
 | 打包 | `pyinstaller VoltMatch.spec` |
 | 依賴 | `numpy`、`tksheet`（`requirements.txt` 全部內容） |
 | 進入點 | `main.py` 底部 `if __name__ == "__main__"` → `RVDSApp(tk.Tk())` |
@@ -35,9 +35,9 @@
 
 **最該先知道的三件事**：
 
-1. `main.py` ↔ `calculation_worker.py` 之間是 **dict-in / queue-out**，沒有直接回傳值（§3）——全專案最容易改壞的地方。
-2. **沒有自動化測試**，所有驗證都是手動的，而且**只在 Linux 做過**（§8）。
-3. 底部的 Quick Solver 面板與主計算引擎**完全沒有資料交換**（§4），這點很多人會猜錯。
+1. `main.py` ↔ `calculation_worker.py` 之間是 **dict-in / queue-out**，沒有直接回傳值（〈執行緒邊界契約〉）——全專案最容易改壞的地方。
+2. **沒有自動化測試**，所有驗證都是手動的，而且**只在 Linux 做過**（〈驗證台帳〉）。
+3. 底部的 Quick Solver 面板與主計算引擎**完全沒有資料交換**（〈容易猜錯的關聯〉），這點很多人會猜錯。
 
 ---
 
@@ -61,34 +61,7 @@
 
 ### 核心決策與否決
 
-#### 唯一的執行緒邊界（改壞機率最高處）
-
-`main.py` 與 `calculation_worker.py` **沒有直接的函式回傳值**，全靠 dict-in / queue-out。以下都是讀簽章看不出來的約束：
-
-**輸入** — `params: dict`，14 個 key，由 [main.py:422](main.py#L422) 組成，於 [main.py:439](main.py#L439) 以 daemon thread 傳給 [calculation_worker.py:8](calculation_worker.py#L8) 的 `worker_calculation(p, msg_queue)`（全專案唯一呼叫點）：
-
-```
-v_ref  v_target  tol  limit
-r_low_mode  r_low_lock  r_low_min  r_low_max  r_low_e24
-r_hi_mode   r_hi_min    r_hi_max   r_hi1_e24  r_hi2_e24
-```
-
-worker 內一律 `p['key']` 直接取值、**無預設值保護，少一個 key 就是 `KeyError`**。
-
-**輸出** — 無 return，全部經 `msg_queue.put()` 送出 **4 種** `(type, data)` tuple；唯一消費者是 [main.py:450](main.py#L450) `check_queue()`（`root.after` 輪詢，首次 100ms、之後每 20ms）：
-
-| type | data | check_queue 的處理 |
-|---|---|---|
-| `status` | `(文字, 顏色)` | 更新狀態列 |
-| `update_tol` | `float` | 回寫容差滑桿（worker 自動放寬／收緊時會連續送出） |
-| `error` | `str` | 彈 messagebox、解鎖按鈕，**停止輪詢** |
-| `success` | `(rows: list[dict], 最終容差: float)` | 寫入 `self.data_rows` → `preprocess_display_data()` → `reset_all_view()`，**停止輪詢** |
-
-`rows` 每筆 dict 的 key：`R_Low` / `R_Hi1` / `R_Hi2` / `Vout` / `V_Dev` / `E24_Count`（[calculation_worker.py:135](calculation_worker.py#L135) 產生）。
-
-[main.py:491](main.py#L491) `preprocess_display_data()` 會**原地**再塞入 `*_Str` 顯示字串與 `Color_*` 顏色欄位（也是 `utils` 三個格式化／上色函式的唯一呼叫點），`update_sheet_display()` 才讀得到這些欄位。
-
----
+- **執行緒邊界紅線**：`main.py`↔`calculation_worker.py` 只走 dict-in／queue-out、無直接回傳值，全專案最易改壞處；改動前先讀〈專案環境〉〈執行緒邊界契約〉。
 
 #### 決策與否決紀錄（為什麼是這樣 — 別「順手改回去」）
 
@@ -101,8 +74,8 @@ worker 內一律 `p['key']` 直接取值、**無預設值保護，少一個 key 
 | 3 | `MIN_WINDOW_SIZE` 是**實測寫死值**，不是計算得出 | 左欄控制項自然高度實測 648px，低於此值 About 按鈕會被裁掉。使用者後續依自己環境調為 1680x1000 | 2026-07-26 §C |
 | 4 | `.gitignore` 用 `.venv*/` 而非 `.venv/` | 要一併涵蓋 VSCode Python Envs 擴充建立失敗時留下的 `.venv2/`、`.venv-1/` 變體目錄 | 2026-07-29 §C |
 | 5 | `bin/VoltMatch.exe`(24MB) 已自版控移除並於 `e3090d2`（09-12）透過 `git filter-repo` 自歷史清除 | 2026-08-27 僅移索引、09-12 使用者裁示 A2（清除 `.exe`/`.AppImage` 並保留 `AppDir/` 342 檔），`.git` 由 95M 減至 13M（尚待使用者指示 force-push；舊 SHA 已失效） | 2026-07-29／2026-09-12 §C |
-| 6 | worker 維持 dict-in / queue-out，尚未改成 dataclass／TypedDict | 這是 `LLM_MEMORY.md` §B3 中期目標要重構的對象，**尚未定案**。若動手，本檔 §3 整節必須同步改寫 | §B3 |
-| 7 | 本檔不設「每個物件一個 ✅／❌」的驗證欄，改用 §8 台帳 | 物件層級的 ✅ 會給出假的安全感（`fmt_rkm` 測過 `2K2`，不代表 `None`／負數／邊界也測過）。驗證的單位是**行為 × 環境**，不是物件 | 2026-09-03 §C |
+| 6 | worker 維持 dict-in / queue-out，尚未改成 dataclass／TypedDict | 這是 L1〈中期目標〉要重構的對象，**尚未定案**。若動手，〈執行緒邊界契約〉整節必須同步改寫 | L1〈中期目標〉 |
+| 7 | 本檔不設「每個物件一個 ✅／❌」的驗證欄，改用〈驗證台帳〉 | 物件層級的 ✅ 會給出假的安全感（`fmt_rkm` 測過 `2K2`，不代表 `None`／負數／邊界也測過）。驗證的單位是**行為 × 環境**，不是物件 | 2026-09-03 §C |
 | 8–12 | Playbook v10 分層與門檻設計理由（已升為 `AGENTS.md` v10–v13 通用憲法） | 歷程與設計細節已封存至 [`ARCHIVE.md`](./ARCHIVE.md) | 2026-09-03 §C |
 | 13 | `bin/VoltMatch-x86_64.AppImage`(42.1MB) 移出版控，`.gitignore` 補 `*.AppImage`，並於 `e3090d2` `filter-repo` 清歷史 | 補齊 #5 只處理 `.exe` 的缺口；與 #5 同於 09-12 11:17 完成 `git filter-repo` 清歷史（當時保留 `AppDir/`） | 2026-09-12 §C |
 | 14 | 整併入 `AndyToolBox` 時依 4A 移除 `AppDir/`(342 檔/25 MB) 並入 `.gitignore`；CI 改 `../.github/workflows/voltmatch-package.yml` (`voltmatch-v*`) | CI 會自 `assets/voltmatch.png` 重建 `AppDir/`，移出瘦身至 ~200 KB；維持 #1 `gh release create` | 2026-11-24 §C |
@@ -204,7 +177,7 @@ main.py: class RVDSApp
 
 #### 缺口
 
-- **Windows／macOS 實機：零驗證紀錄。** 所有 UI 驗證都只在 Linux + Xvfb 做過，而 `CircuitCanvas` 與 `configure_system_settings` 正是依作業系統分支的程式碼。這是 `LLM_MEMORY.md` §B2「跨作業系統 UI/UX 相容」的主要風險。
+- **Windows／macOS 實機：零驗證紀錄。** 所有 UI 驗證都只在 Linux + Xvfb 做過，而 `CircuitCanvas` 與 `configure_system_settings` 正是依作業系統分支的程式碼。這是 `LLM_MEMORY.md` B2 短期目標「跨作業系統 UI/UX 相容」的主要風險。
 - **`calculation_worker.worker_calculation` 從未被任何形式驗證過** — 包含組合搜尋、自動放寬（階梯倍增）與自動收緊（動態衰減因子）三段核心邏輯。它是全專案唯一的計算來源，卻是驗證覆蓋最薄的地方。
 - `utils.py` 六個純函式無任何驗證。
 
@@ -213,3 +186,31 @@ main.py: class RVDSApp
 1. `utils.py` — 純函式、零 UI 依賴、最好測
 2. `worker_calculation` — 純邏輯，塞一個假 `queue.Queue` 斷言訊息序列即可，不需要 UI
 3. UI 元件 — 需要 headless X（比照 2026-07-26 那次 `xvfb-run` 的做法）
+
+### 執行緒邊界契約（dict-in／queue-out；自 L1 移入）
+
+`main.py` 與 `calculation_worker.py` **沒有直接的函式回傳值**，全靠 dict-in / queue-out。以下都是讀簽章看不出來的約束：
+
+**輸入** — `params: dict`，14 個 key，由 [main.py:422](main.py#L422) 組成，於 [main.py:439](main.py#L439) 以 daemon thread 傳給 [calculation_worker.py:8](calculation_worker.py#L8) 的 `worker_calculation(p, msg_queue)`（全專案唯一呼叫點）：
+
+```
+v_ref  v_target  tol  limit
+r_low_mode  r_low_lock  r_low_min  r_low_max  r_low_e24
+r_hi_mode   r_hi_min    r_hi_max   r_hi1_e24  r_hi2_e24
+```
+
+worker 內一律 `p['key']` 直接取值、**無預設值保護，少一個 key 就是 `KeyError`**。
+
+**輸出** — 無 return，全部經 `msg_queue.put()` 送出 **4 種** `(type, data)` tuple；唯一消費者是 [main.py:450](main.py#L450) `check_queue()`（`root.after` 輪詢，首次 100ms、之後每 20ms）：
+
+| type | data | check_queue 的處理 |
+|---|---|---|
+| `status` | `(文字, 顏色)` | 更新狀態列 |
+| `update_tol` | `float` | 回寫容差滑桿（worker 自動放寬／收緊時會連續送出） |
+| `error` | `str` | 彈 messagebox、解鎖按鈕，**停止輪詢** |
+| `success` | `(rows: list[dict], 最終容差: float)` | 寫入 `self.data_rows` → `preprocess_display_data()` → `reset_all_view()`，**停止輪詢** |
+
+`rows` 每筆 dict 的 key：`R_Low` / `R_Hi1` / `R_Hi2` / `Vout` / `V_Dev` / `E24_Count`（[calculation_worker.py:135](calculation_worker.py#L135) 產生）。
+
+[main.py:491](main.py#L491) `preprocess_display_data()` 會**原地**再塞入 `*_Str` 顯示字串與 `Color_*` 顏色欄位（也是 `utils` 三個格式化／上色函式的唯一呼叫點），`update_sheet_display()` 才讀得到這些欄位。
+
