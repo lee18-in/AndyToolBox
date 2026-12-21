@@ -42,7 +42,7 @@
 
 ### 本專案相關職人主題
 
-- （無）
+- `crafts/git-and-shell.md`
 <!-- LOCKED:END -->
 
 ## 專案環境（L2；隨時更新）

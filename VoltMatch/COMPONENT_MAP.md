@@ -88,7 +88,7 @@
 
 ### 本專案相關職人主題
 
-- （無）
+- `crafts/python-packaging-ci.md`
 <!-- LOCKED:END -->
 
 ## 專案環境（L2；隨時更新）
