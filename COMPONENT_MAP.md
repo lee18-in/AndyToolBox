@@ -6,8 +6,8 @@
 
 ## 0. 六十秒進入狀況
 
-- **定位**：整併 5 個獨立 Python 桌面／工程工具之 monorepo（2026-11-24 自 5 獨立倉清零舊 `.git` 歷史合併建立）。
-- **工作流架構**：採**巢狀獨立交接**（根目錄 1 套三檔管轄根設定與 CI；5 子目錄各保留獨立 `AGENTS.md`/`LLM_MEMORY.md`/`COMPONENT_MAP.md`，互不越界）。
+- **定位**：收 6 個獨立 Python 桌面／工程工具之 monorepo（原 5 個（2026-11-24 自 5 獨立倉清零舊 `.git` 歷史合併建立；2026-12-24 加 `tds3034b-web`）。
+- **工作流架構**：採**巢狀獨立交接**（根目錄 1 套三檔管轄根設定與 CI；各子目錄各保留獨立 `AGENTS.md`/`LLM_MEMORY.md`/`COMPONENT_MAP.md`，互不越界）。
 - **Build / Test**：根目錄無統一 build/test；各工具建置與測試慣例見對應子目錄 `COMPONENT_MAP.md`。
 - **發版核心紅線**：GitHub Actions 只讀根目錄 `.github/workflows/`，三個打包工具採獨立前綴 tag（`pythoncpk-v*`、`qrcode-v*`、`voltmatch-v*`），禁止共用裸 `v*`。
 
@@ -72,7 +72,8 @@ AndyToolBox/
 ├── PythonCPK/                           ← 詳見子目錄 COMPONENT_MAP.md
 ├── QrcodeGenerator/                     ← 詳見子目錄 COMPONENT_MAP.md
 ├── VoltMatch/                           ← 詳見子目錄 COMPONENT_MAP.md（AppDir/ 已於整併移除）
-└── rs232-vi-sequence-controller/        ← 詳見子目錄 COMPONENT_MAP.md
+├── rs232-vi-sequence-controller/        ← 詳見子目錄 COMPONENT_MAP.md
+└── tds3034b-web/                        ← 詳見子目錄 COMPONENT_MAP.md（2026-12-24 新增；僅標準庫，無 CI）
 ```
 
 ### 環境隱性條件與地雷

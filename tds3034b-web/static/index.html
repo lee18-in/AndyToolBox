@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>TDS 3034B 控制面板</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <strong>TDS 3034B</strong>
+  <span id="scopeAddr" class="muted"></span>
+  <span id="busy" class="busy" hidden>通訊中…</span>
+  <label class="right"><input type="checkbox" id="autoRefresh" checked> 自動更新</label>
+</header>
+<div id="error" class="error" hidden></div>
+<main>
+  <section class="left">
+    <div class="screen">
+      <img id="screen" alt="示波器畫面" width="640" height="480">
+      <div id="screenMsg" class="screen-msg">載入畫面中…</div>
+    </div>
+    <div class="screen-info muted"><span id="screenTime">—</span></div>
+    <div class="meas" id="meas"></div>
+    <div class="scpi">
+      <form id="scpiForm">
+        <input id="scpiInput" maxlength="127" placeholder="SCPI 指令，例如 *IDN? 或 MEASU:IMM:VAL?" autocomplete="off">
+        <button type="submit">送出</button>
+      </form>
+      <pre id="scpiLog"></pre>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="group">
+      <h3>擷取</h3>
+      <div class="row">
+        <button id="runstop" class="big" data-act="runstop">Run / Stop</button>
+        <button class="big" data-act="single">Single</button>
+        <button class="big" data-act="autoset">Autoset</button>
+      </div>
+      <div class="muted" id="acqState">—</div>
+    </div>
+
+    <div class="group">
+      <h3>垂直</h3>
+      <div id="channels"></div>
+    </div>
+
+    <div class="group">
+      <h3>水平</h3>
+      <div class="row knob">
+        <span class="lbl">時基</span>
+        <button data-act="hscale" data-dir="1" title="放慢（s/div 變大）">◀</button>
+        <span class="val" id="hScale">—</span>
+        <button data-act="hscale" data-dir="-1" title="加快（s/div 變小）">▶</button>
+      </div>
+      <div class="row knob">
+        <span class="lbl">位置</span>
+        <button data-act="hpos" data-dir="-1">◀</button>
+        <span class="val" id="hPos">—</span>
+        <button data-act="hpos" data-dir="1">▶</button>
+        <button data-act="hpos" data-zero="1" class="small">歸位</button>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="hDelay"> 延遲（Delay）</label>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>觸發</h3>
+      <div class="row knob">
+        <span class="lbl">準位</span>
+        <button data-act="trig_level" data-dir="-1">▼</button>
+        <span class="val" id="tLevel">—</span>
+        <button data-act="trig_level" data-dir="1">▲</button>
+        <button data-act="trig_level" data-fifty="1" class="small">50%</button>
+      </div>
+      <div class="row">
+        <span class="lbl">斜率</span>
+        <button class="seg" data-act="trig_slope" data-slope="RIS">↑ 上升</button>
+        <button class="seg" data-act="trig_slope" data-slope="FALL">↓ 下降</button>
+      </div>
+      <div class="row">
+        <span class="lbl">信號源</span>
+        <select id="tSource">
+          <option>CH1</option><option>CH2</option><option>CH3</option><option>CH4</option><option>LINE</option>
+        </select>
+      </div>
+      <div class="row">
+        <span class="lbl">模式</span>
+        <button class="seg" data-act="trig_mode" data-mode="AUTO">Auto</button>
+        <button class="seg" data-act="trig_mode" data-mode="NORM">Normal</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

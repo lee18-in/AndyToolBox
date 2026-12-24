@@ -5,7 +5,7 @@
 
 # AndyToolBox
 
-個人工程與桌面實用工具集合（Monorepo），收錄 5 個獨立 Python 工具；各子目錄皆維持自身 README、依賴清單與執行入口。
+個人工程與桌面實用工具集合（Monorepo），收錄 6 個獨立 Python 工具；各子目錄皆維持自身 README、依賴清單與執行入口。
 
 ## 收錄工具
 
@@ -16,6 +16,7 @@
 | [QrcodeGenerator](./QrcodeGenerator/) | 進階 QR Code 產生器（PNG/SVG/GIF） | Python / Tkinter / Segno / Pillow | `python QrcodeGenerator.py` | `qrcode-v*` |
 | [VoltMatch](./VoltMatch/) | 分壓電阻組合窮舉與最佳化桌面工具 | Python / Tkinter / NumPy / tksheet | `python main.py` | `voltmatch-v*` |
 | [rs232-vi-sequence-controller](./rs232-vi-sequence-controller/) | RS232（SCPI）可程式化直流電源三段時序與斜坡控制 | Python / Tkinter / pyserial / NumPy | `python 232.py` | — |
+| [tds3034b-web](./tds3034b-web/) | Tektronix TDS 3034B 示波器桌面控制網頁（截圖＋面板按鍵送 SCPI） | Python 標準庫 / HTML / JS | `python3 tds_web.py` | — |
 
 ## 打包與發版（GitHub Actions）
 

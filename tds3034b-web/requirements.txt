@@ -1,0 +1,1 @@
+# 僅用 Python 3.7+ 標準庫，無外部依賴（不需 pip install）
