@@ -18,7 +18,8 @@ function fmtEng(v, unit) {
   return s + " " + p[1] + unit;
 }
 
-const MEAS_UNITS = { FREQ: "Hz", PERI: "s", RIS: "s", FALL: "s", PWI: "s", NWI: "s", DEL: "s",
+// key＝TYP? 回值前 3 字（實機回 FREQ／PERI／FALL 等，比對時取 slice(0, 3)）
+const MEAS_UNITS = { FRE: "Hz", PER: "s", RIS: "s", FAL: "s", PWI: "s", NWI: "s", DEL: "s",
   PDU: "%", NDU: "%", POV: "%", NOV: "%", BUR: "s", PHA: "°" };
 
 function showError(msg) {

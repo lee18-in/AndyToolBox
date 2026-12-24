@@ -7,8 +7,8 @@
 ## A. 目前狀態(每次交接必更新)
 
 - 目前階段: maintain（user 2026-12-21 一次授權：v22 遷移完成後切回原階段）
-- 最後更新: 2026-12-24 19:56 / 當時階段: maintain
-- 交接基準 commit: d36e831 [build] rs232-vi-sequence-controller 待辦：介面改網頁版 A/B 待選
+- 最後更新: 2026-12-24 20:03 / 當時階段: maintain
+- 交接基準 commit: c7235bb [maintain] 新增 tds3034b-web：TDS 3034B 示波器桌面控制網頁
 - 進行中任務: 5 工具整併為 AndyToolBox 已審結（2026-12-03 14:44 new session 通過）。
 - 阻塞點: 無
 
@@ -27,6 +27,13 @@
 <!-- 中／長期目標屬 L1，見同 dir COMPONENT_MAP.md〈專案根本法〉 -->
 
 ## C. 交接日誌(只追加,不刪改;最新在最上,每筆一個小節)
+
+### 2026-12-24 20:03 [maintain] Claude Code (Opus 5.5) 區網 Mac
+
+- 完成了什麼: new session 審根 `d36e831..c7235bb`：Pass（README 表、結構樹指向實存子 dir；無 CI 合理＝僅標準庫不打包）；覆蓋交接基準。修六十秒定位括號不成對（1 字元級）。依 user 指示合併 `claude/project-thread-u2b32q` 入 main 並 push；之後一律直接提交 main。
+- 驗證方式: `git diff d36e831..c7235bb` 逐段讀；子 dir 實機測見 `tds3034b-web/LLM_MEMORY.md`。
+- 下一個 agent 該做什麼: 本次改動需要審閱：根 COMPONENT_MAP 六十秒定位句括號修正是否語意不變。等待 new session（或 /clear 清空 context，建議換模型）審閱。
+- 地雷警告: 帶待審推 main（user 明示合併並推；push≠審結）。
 
 ### 2026-12-24 19:56 [maintain] Claude Code (Opus 5.5) 雲端
 
